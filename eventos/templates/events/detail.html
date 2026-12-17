@@ -1,0 +1,27 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Detalhes do Evento</h1>
+    <p>Bem-vindo aos detalhes do evento!</p>
+    <p>Nome: {{ events.title }}</p>
+    <p>Descrição: {{ events.description }}</p>
+    <p>Data: {{ events.date }}</p>
+    <p>Capacidade: {{ events.capacity }}</p>
+    {% if events.is_online %}
+        <p>Evento Online</p>
+        <a href="{{ events.link }}">Acessar Evento</a>
+    {% else %}
+        <p>Evento Presencial</p>
+    {% endif %}
+    {% if events.banner %}
+        <img src="{{ events.banner.url }}" alt="{{ events.title }}" width="400">
+    {% endif %}
+</body>
+</html>
