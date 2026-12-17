@@ -1,5 +1,6 @@
 from django import forms
-from .models import Evento
+from .models import Evento, Ticket
+from django.forms import inlineformset_factory
 
 class EventoForm(forms.ModelForm):
 
@@ -35,3 +36,26 @@ class EventoForm(forms.ModelForm):
         title = self.cleaned_data.get('title')
         title = title.strip()
         return title
+
+class TicketForm(forms.ModelForm):
+    class Meta:
+        model = Ticket
+        fields = ['name', 'price']
+        labels = {
+            'name': 'Nome do Ingresso',
+            'price': 'Preço',
+        }
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'Digite o nome do ingresso'}),
+            'price': forms.NumberInput(attrs={'min': 0, 'step': 0.01}),
+        }
+
+TicketFormSet = inlineformset_factory(
+    Evento, 
+    Ticket, 
+    fields=('name', 'price'), 
+    extra=1, 
+    can_delete=True,
+    validate_min=True,
+    min_num=1,
+)

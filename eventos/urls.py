@@ -14,10 +14,8 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
 from django.urls import path
 from eventos.views import CreateEventView, DeleteEventView, DetailEventView, EventListView
-from main import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
@@ -26,5 +24,3 @@ urlpatterns = [
     path('eventos/create/', CreateEventView.as_view(), name='event_create'),
     path('eventos/<int:pk>/delete/', DeleteEventView.as_view(), name='event_delete'),
 ]
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

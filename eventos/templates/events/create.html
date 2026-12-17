@@ -1,22 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block content %}
     <h1>Criar Evento</h1>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
+        
         {{ form.as_p }}
-        {{ form.non_field_errors }}
-        {% for field in form %}
-            {% for error in field.errors %}
-                <p style="color: red;">{{ error }}</p>
-            {% endfor %}
+        
+        <hr>
+        <h2>Ingressos</h2>
+        
+        {{ ticket_formset.management_form }}
+        {{ ticket_formset.non_form_errors }}
+
+        {% for ticket_form in ticket_formset %}
+            <div style="margin-bottom: 15px;">
+                {{ ticket_form.as_p }}
+            </div>
         {% endfor %}
-        <button type="submit">Criar Evento</button>
+
+        <button type="submit">Salvar Evento</button>
     </form>
-</body>
-</html>
+{% endblock %}

@@ -1,12 +1,5 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block content %}
     <h1>Eventos</h1>
     <p>Bem-vindo à página de eventos!</p>
     {% for evento in events %}
@@ -29,5 +22,4 @@
         </div>
     {% endfor %}
     <a href="{% url 'event_create' %}">Criar Evento</a>
-</body>
-</html>
+{% endblock %}

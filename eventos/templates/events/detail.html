@@ -1,13 +1,5 @@
-{% load static %}
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block content %}
     <h1>Detalhes do Evento</h1>
     <p>Bem-vindo aos detalhes do evento!</p>
     <p>Nome: {{ events.title }}</p>
@@ -23,5 +15,8 @@
     {% if events.banner %}
         <img src="{{ events.banner.url }}" alt="{{ events.title }}" width="400">
     {% endif %}
-</body>
-</html>
+    <h2>Ingressos</h2>
+    {% for ticket in events.tickets.all %}
+        <p>{{ ticket.name }} - R$ {{ ticket.price }}</p>
+    {% endfor %}
+{% endblock %}
